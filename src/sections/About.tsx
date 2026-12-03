@@ -20,7 +20,7 @@ const meta = getSection('about')
 
 // ─── tunables ────────────────────────────────────────────────────────────────
 const STATS = [
-  { end: 2,   suffix: '+', label: 'Years of\n work' },
+  { end: 2.5, suffix: '+', label: 'Years of\n work' },
   { end: 10,  suffix: '+', label: 'Concurrent users in multi-user collaboration' },
   { end: 70,  suffix: '%', label: 'Backend time saved via workflow orchestration' },
   { end: 300, suffix: '+', label: 'Students served\nvia RASP in prod' },
@@ -171,7 +171,7 @@ function CountUp({ end, suffix }: { end: number; suffix: string }) {
     const tick = (now: number) => {
       const elapsed = Math.min((now - startTime) / duration, 1)
       const eased = elapsed === 1 ? 1 : 1 - Math.pow(2, -10 * elapsed)
-      setCount(Math.round(eased * end))
+      setCount(Number((eased * end).toFixed(Number.isInteger(end) ? 0 : 1)))
       if (elapsed < 1) frameRef.current = requestAnimationFrame(tick)
     }
     frameRef.current = requestAnimationFrame(tick)

@@ -39,7 +39,7 @@ export const experience = [
     ],
   },
   {
-    title: "Research Associate", // intern
+    title: "Research Associate (Intern)",
     org: "CTRI–Digital Governance, IIIT Bangalore",
     period: "Jan 2024 – June 2024",
     summary:
@@ -148,7 +148,7 @@ export const skills = {
     "Live preview", "Version control",
   ],
   "Data & DevOps": [
-    "MongoDB", "MySQL", "PostgreSQL", "Prisma", "Docker", "GitHub", "GitHub Actions", "CI/CD"
+    "MongoDB", "MySQL", "Prisma", "Docker", "GitHub", "GitHub Actions", "CI/CD"
   ],
 } as const;
 
